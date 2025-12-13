@@ -1,0 +1,99 @@
+<div class="card">
+  <h2 class="text-xl font-semibold text-gray-900 mb-6">Uploaded Files</h2>
+  
+  <div *ngIf="files.length === 0" class="text-center text-gray-500 py-8">
+    No files uploaded yet
+  </div>
+
+  <div *ngIf="files.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div *ngFor="let file of files" class="border rounded-lg p-4 hover:shadow-md transition-shadow">
+      
+      <!-- File Preview -->
+      <div class="mb-3">
+        <div *ngIf="isImage(file.filePath)" class="w-full h-32 bg-gray-100 rounded flex items-center justify-center">
+          <img [src]="getFileUrl(file.filePath)" [alt]="file.fileName" 
+               class="max-w-full max-h-full object-contain rounded">
+        </div>
+        <div *ngIf="isPdf(file.filePath)" class="w-full h-32 bg-red-100 rounded flex items-center justify-center">
+          <svg class="w-12 h-12 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- File Info -->
+      <div class="mb-3">
+        <h3 class="font-medium text-gray-900 truncate">{{ file.fileName }}</h3>
+        <p class="text-sm text-gray-600">{{ file.fileType }}</p>
+        <p class="text-xs text-gray-500">{{ file.uploadDate | date:'short' }}</p>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex space-x-2">
+        <button (click)="viewFile(file)" class="btn-primary text-xs px-3 py-1">
+          View
+        </button>
+        <button (click)="deleteFile(file)" class="btn-danger text-xs px-3 py-1">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal for file viewing -->
+<div *ngIf="showModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" (click)="closeModal()" role="dialog" aria-modal="true" [attr.aria-labelledby]="'modal-title'">
+  <div class="bg-white rounded-lg max-w-4xl max-h-[90vh] overflow-auto m-4" (click)="$event.stopPropagation()">
+    <div class="p-4 border-b flex justify-between items-center">
+      <h3 id="modal-title" class="text-lg font-semibold">{{ selectedFile?.fileName }}</h3>
+      <button (click)="closeModal()" class="text-gray-500 hover:text-gray-700" aria-label="Close modal">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="p-4">
+      <div *ngIf="selectedFile">
+        <!-- Image Preview -->
+        <div *ngIf="isImage(selectedFile.filePath)">
+          <img [src]="getFileUrl(selectedFile.filePath)" [alt]="selectedFile.fileName" 
+               class="max-w-full h-auto">
+        </div>
+        
+        <!-- PDF Preview -->
+        <div *ngIf="isPdf(selectedFile.filePath)">
+          <div class="text-center p-4">
+            <p class="text-gray-600 mb-4">PDF Preview:</p>
+            <a [href]="getFileUrl(selectedFile.filePath)" 
+               download="{{selectedFile.fileName}}"
+               class="btn-primary inline-block mb-4">
+              Download PDF
+            </a>
+            <div class="bg-gray-100 p-4 rounded">
+              <p class="text-sm text-gray-600">File: {{ selectedFile.fileName }}</p>
+              <p class="text-sm text-gray-600">Type: {{ selectedFile.fileType }}</p>
+              <p class="text-sm text-gray-600">Uploaded: {{ selectedFile.uploadDate | date:'short' }}</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Other file types -->
+        <div *ngIf="!isImage(selectedFile.filePath) && !isPdf(selectedFile.filePath)">
+          <div class="text-center p-4">
+            <p class="text-gray-600 mb-4">File Preview:</p>
+            <a [href]="getFileUrl(selectedFile.filePath)" 
+               download="{{selectedFile.fileName}}"
+               class="btn-primary inline-block mb-4">
+              Download File
+            </a>
+            <div class="bg-gray-100 p-4 rounded">
+              <p class="text-sm text-gray-600">File: {{ selectedFile.fileName }}</p>
+              <p class="text-sm text-gray-600">Type: {{ selectedFile.fileType }}</p>
+              <p class="text-sm text-gray-600">Uploaded: {{ selectedFile.uploadDate | date:'short' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

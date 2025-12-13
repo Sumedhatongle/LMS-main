@@ -1,0 +1,53 @@
+<div class="card">
+  <h2 class="text-xl font-semibold text-gray-900 mb-6">Upload Medical File</h2>
+  
+  <form [formGroup]="uploadForm" (ngSubmit)="onSubmit()">
+    <div class="space-y-4">
+      
+      <!-- File Type -->
+      <div>
+        <label class="form-label">File Type</label>
+        <select formControlName="fileType" class="form-input">
+          <option value="">Select File Type</option>
+          <option *ngFor="let type of fileTypes" [value]="type">{{ type }}</option>
+        </select>
+      </div>
+
+      <!-- File Name -->
+      <div>
+        <label class="form-label">File Name</label>
+        <input formControlName="fileName" type="text" class="form-input" 
+               placeholder="e.g., Ankit's Lab Report for Typhoid">
+      </div>
+
+      <!-- File Upload -->
+      <div>
+        <label class="form-label">Upload File</label>
+        <input type="file" (change)="onFileSelected($event)" 
+               accept=".pdf,.jpg,.jpeg,.png"
+               class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+        <p class="text-xs text-gray-500 mt-1">Supports PDF and image files</p>
+      </div>
+
+      <!-- Selected File Info -->
+      <div *ngIf="selectedFile" class="text-sm text-gray-600">
+        Selected: {{ selectedFile.name }} ({{ (selectedFile.size / 1024 / 1024).toFixed(2) }} MB)
+      </div>
+
+      <!-- Message -->
+      <div *ngIf="message" class="text-sm" 
+           [class.text-green-600]="message.includes('successfully')"
+           [class.text-red-600]="message.includes('Error') || message.includes('Please')">
+        {{ message }}
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" 
+              [disabled]="!uploadForm.valid || !selectedFile || loading" 
+              class="btn-primary w-full">
+        <span *ngIf="loading">Uploading...</span>
+        <span *ngIf="!loading">Submit File</span>
+      </button>
+    </div>
+  </form>
+</div>

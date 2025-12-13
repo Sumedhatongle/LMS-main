@@ -1,0 +1,68 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full space-y-8">
+    <div>
+      <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+        {{ isLogin ? 'Sign in to your account' : 'Create your account' }}
+      </h2>
+    </div>
+    <form class="mt-8 space-y-6" [formGroup]="authForm" (ngSubmit)="onSubmit()">
+      <div class="rounded-md shadow-sm -space-y-px">
+        
+        <!-- Full Name (Sign Up only) -->
+        <div *ngIf="!isLogin">
+          <label class="form-label">Full Name</label>
+          <input formControlName="fullName" type="text" class="form-input" placeholder="Full Name">
+        </div>
+
+        <!-- Email -->
+        <div class="mb-4">
+          <label class="form-label">Email</label>
+          <input formControlName="email" type="email" class="form-input" placeholder="Email address">
+        </div>
+
+        <!-- Gender (Sign Up only) -->
+        <div *ngIf="!isLogin" class="mb-4">
+          <label class="form-label">Gender</label>
+          <select formControlName="gender" class="form-input">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+
+        <!-- Phone Number (Sign Up only) -->
+        <div *ngIf="!isLogin" class="mb-4">
+          <label class="form-label">Phone Number</label>
+          <input formControlName="phoneNumber" type="tel" class="form-input" placeholder="Phone Number">
+        </div>
+
+        <!-- Password -->
+        <div class="mb-4">
+          <label class="form-label">Password</label>
+          <input formControlName="password" type="password" class="form-input" placeholder="Password">
+        </div>
+      </div>
+
+      <!-- Error Message -->
+      <div *ngIf="error" class="text-red-600 text-sm text-center">
+        {{ error }}
+      </div>
+
+      <!-- Submit Button -->
+      <div>
+        <button type="submit" [disabled]="!authForm.valid || loading" 
+                class="btn-primary w-full">
+          <span *ngIf="loading">Loading...</span>
+          <span *ngIf="!loading">{{ isLogin ? 'Sign In' : 'Sign Up' }}</span>
+        </button>
+      </div>
+
+      <!-- Toggle Mode -->
+      <div class="text-center">
+        <button type="button" (click)="toggleMode()" class="text-blue-600 hover:text-blue-500">
+          {{ isLogin ? "Don't have an account? Sign up" : "Already have an account? Sign in" }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

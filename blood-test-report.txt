@@ -1,0 +1,70 @@
+===============================================
+           MEDICAL LABORATORY
+           BLOOD TEST REPORT
+===============================================
+
+Patient Information:
+-------------------
+Name: John Doe
+Age: 35 Years
+Gender: Male
+Date: December 13, 2024
+Sample ID: BT2024001
+
+COMPLETE BLOOD COUNT (CBC)
+==========================
+Parameter          Result    Reference Range    Unit
+-------------------------------------------------
+Hemoglobin         14.2      13.5-17.5         g/dL
+RBC Count          4.8       4.5-5.9           million/μL
+WBC Count          12.5*     4.0-11.0          thousand/μL
+Platelet Count     285       150-450           thousand/μL
+Hematocrit         42.1      41-53             %
+
+LIPID PROFILE
+=============
+Parameter          Result    Reference Range    Unit
+-------------------------------------------------
+Total Cholesterol  195       <200              mg/dL
+HDL Cholesterol    45        >40               mg/dL
+LDL Cholesterol    125       <130              mg/dL
+Triglycerides      185*      <150              mg/dL
+
+BLOOD SUGAR
+===========
+Parameter          Result    Reference Range    Unit
+-------------------------------------------------
+Fasting Glucose    92        70-100            mg/dL
+HbA1c              5.4       <5.7              %
+
+LIVER FUNCTION
+==============
+Parameter          Result    Reference Range    Unit
+-------------------------------------------------
+ALT                28        7-56              U/L
+AST                32        10-40             U/L
+Bilirubin Total    0.8       0.3-1.2           mg/dL
+
+KIDNEY FUNCTION
+===============
+Parameter          Result    Reference Range    Unit
+-------------------------------------------------
+Creatinine         1.0       0.7-1.3           mg/dL
+BUN                15        7-20              mg/dL
+eGFR               >60       >60               mL/min
+
+* = Abnormal values
+
+DOCTOR'S COMMENTS:
+==================
+Slightly elevated WBC count may indicate mild infection.
+Triglycerides are above normal range.
+Recommend:
+- Follow-up in 3 months
+- Dietary modifications for triglycerides
+- Monitor for signs of infection
+
+Dr. Sarah Johnson, MD
+Pathologist
+License: MD12345
+Date: December 13, 2024

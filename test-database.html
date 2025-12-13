@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Database Test</title>
+</head>
+<body>
+    <h1>Database Connection Test</h1>
+    <button onclick="testAPI()">Test API Connection</button>
+    <button onclick="testDatabase()">Test Database Storage</button>
+    <div id="result"></div>
+
+    <script>
+        async function testAPI() {
+            try {
+                const response = await fetch('http://localhost:5219/api/test');
+                const data = await response.json();
+                document.getElementById('result').innerHTML = 
+                    `<h3>API Test Result:</h3><pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = 
+                    `<h3>API Test Failed:</h3><p style="color: red;">${error.message}</p>`;
+            }
+        }
+
+        async function testDatabase() {
+            try {
+                // Test user creation
+                const userData = {
+                    fullName: "Test User",
+                    email: "test@example.com",
+                    gender: "Male",
+                    phoneNumber: "1234567890",
+                    password: "testpassword"
+                };
+
+                const response = await fetch('http://localhost:5219/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(userData)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    document.getElementById('result').innerHTML = 
+                        `<h3>Database Test Result:</h3><p style="color: green;">✓ Data stored successfully!</p><pre>${JSON.stringify(result, null, 2)}</pre>`;
+                } else {
+                    const error = await response.text();
+                    document.getElementById('result').innerHTML = 
+                        `<h3>Database Test Failed:</h3><p style="color: red;">Error: ${error}</p>`;
+                }
+            } catch (error) {
+                document.getElementById('result').innerHTML = 
+                    `<h3>Database Test Failed:</h3><p style="color: red;">${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>

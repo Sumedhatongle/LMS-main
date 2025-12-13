@@ -1,0 +1,61 @@
+<div class="card">
+  <h2 class="text-xl font-semibold text-gray-900 mb-6">User Profile</h2>
+  
+  <!-- Profile Image -->
+  <div class="flex flex-col items-center mb-6">
+    <div class="w-24 h-24 bg-gray-300 rounded-full flex items-center justify-center mb-4">
+      <svg class="w-12 h-12 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+      </svg>
+    </div>
+    <input type="file" (change)="onFileSelected($event)" accept="image/*" 
+           class="text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+  </div>
+
+  <!-- Profile Form -->
+  <form [formGroup]="profileForm" (ngSubmit)="onSave()">
+    <div class="space-y-4">
+      
+      <!-- Full Name -->
+      <div>
+        <label class="form-label">Full Name</label>
+        <input formControlName="fullName" type="text" class="form-input" placeholder="Full Name">
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label class="form-label">Email</label>
+        <input formControlName="email" type="email" class="form-input" placeholder="Email">
+      </div>
+
+      <!-- Gender -->
+      <div>
+        <label class="form-label">Gender</label>
+        <select formControlName="gender" class="form-input">
+          <option value="">Select Gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+
+      <!-- Phone Number -->
+      <div>
+        <label class="form-label">Phone Number</label>
+        <input formControlName="phoneNumber" type="tel" class="form-input" placeholder="Phone Number">
+      </div>
+
+      <!-- Message -->
+      <div *ngIf="message" class="text-sm" 
+           [class.text-green-600]="message.includes('successfully')"
+           [class.text-red-600]="message.includes('Error')">
+        {{ message }}
+      </div>
+
+      <!-- Save Button -->
+      <button type="submit" [disabled]="!profileForm.valid || loading" class="btn-primary w-full">
+        <span *ngIf="loading">Saving...</span>
+        <span *ngIf="!loading">Save Changes</span>
+      </button>
+    </div>
+  </form>
+</div>
