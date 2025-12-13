@@ -8,11 +8,8 @@ A comprehensive medical dashboard application built with Angular frontend and .N
 medical-dashboard/
 ├── frontend/
 │   └── medical-dashboard-app/    # Angular application
-├── backend/
-│   ├── EFMedicalAPI/            # Entity Framework API (Port 5219)
-│   ├── MedicalDashboard.API/    # Main API
-│   ├── MinimalAPI/              # Minimal API
-│   └── SimpleAPI/               # Simple API
+└── backend/
+    └── EFMedicalAPI/            # Entity Framework API (Port 5219)
 ```
 
 ## Features
