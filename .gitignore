@@ -1,3 +1,7 @@
+# Unwanted projects
+client/
+server/
+
 # Dependencies
 node_modules/
 */node_modules/
@@ -49,3 +53,10 @@ obj/
 
 # Angular
 .angular/
+
+# Test files
+test-database.html
+sample-blood-test.html
+blood-test-report.txt
+small-test.txt
+test-image.txt
