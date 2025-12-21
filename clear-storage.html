@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Storage</title>
+</head>
+<body>
+    <h1>Clear Browser Storage</h1>
+    <button onclick="clearStorage()">Clear All Data</button>
+    <div id="result"></div>
+
+    <script>
+        function clearStorage() {
+            // Clear localStorage
+            localStorage.clear();
+            
+            // Clear sessionStorage
+            sessionStorage.clear();
+            
+            // Clear cookies
+            document.cookie.split(";").forEach(function(c) { 
+                document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); 
+            });
+            
+            document.getElementById('result').innerHTML = 
+                '<p style="color: green;">✅ All browser storage cleared!</p><p>Now refresh your Medical Dashboard app.</p>';
+        }
+        
+        // Auto-clear on page load
+        window.onload = function() {
+            clearStorage();
+            setTimeout(() => {
+                window.close();
+            }, 2000);
+        };
+    </script>
+</body>
+</html>

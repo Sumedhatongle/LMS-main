@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medical Dashboard - Flow Debugger</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 20px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .debug-panel {
+            background: #252526;
+            border: 1px solid #3e3e42;
+            border-radius: 8px;
+            margin: 10px 0;
+            padding: 15px;
+        }
+        .debug-header {
+            color: #569cd6;
+            font-weight: bold;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #3e3e42;
+            padding-bottom: 5px;
+        }
+        button {
+            background: #0e639c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+            font-family: inherit;
+        }
+        button:hover {
+            background: #1177bb;
+        }
+        .success {
+            color: #4ec9b0;
+        }
+        .error {
+            color: #f44747;
+        }
+        .warning {
+            color: #ffcc02;
+        }
+        .info {
+            color: #9cdcfe;
+        }
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 3px solid #3e3e42;
+            padding-left: 10px;
+        }
+        .timestamp {
+            color: #808080;
+            font-size: 0.9em;
+        }
+        pre {
+            background: #1e1e1e;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            border: 1px solid #3e3e42;
+        }
+        .flow-step {
+            background: #2d2d30;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #007acc;
+        }
+        .step-number {
+            background: #007acc;
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐛 Medical Dashboard - Complete Flow Debugger</h1>
+        
+        <div class="debug-panel">
+            <div class="debug-header">🎮 Test Controls</div>
+            <button onclick="testCompleteFlow()">🔄 Test Complete Flow</button>
+            <button onclick="testFrontendToBackend()">📡 Test Frontend → Backend</button>
+            <button onclick="testBackendToDatabase()">💾 Test Backend → Database</button>
+            <button onclick="clearLogs()">🗑️ Clear Logs</button>
+        </div>
+
+        <div class="debug-panel">
+            <div class="debug-header">📊 Flow Status</div>
+            <div id="flowStatus">Ready to test...</div>
+        </div>
+
+        <div class="debug-panel">
+            <div class="debug-header">📝 Debug Logs</div>
+            <div id="debugLogs"></div>
+        </div>
+
+        <div class="debug-panel">
+            <div class="debug-header">🔍 Complete Data Flow Steps</div>
+            <div class="flow-step">
+                <span class="step-number">1</span>
+                <strong>Frontend Form Submission</strong>
+                <div>User fills form → Angular component → Form validation</div>
+            </div>
+            <div class="flow-step">
+                <span class="step-number">2</span>
+                <strong>Service Layer</strong>
+                <div>Component → AuthService → HTTP Client → API Call</div>
+            </div>
+            <div class="flow-step">
+                <span class="step-number">3</span>
+                <strong>Backend API</strong>
+                <div>HTTP Request → Controller → Business Logic → Validation</div>
+            </div>
+            <div class="flow-step">
+                <span class="step-number">4</span>
+                <strong>Database Layer</strong>
+                <div>Entity Framework → MySQL Query → Data Storage</div>
+            </div>
+            <div class="flow-step">
+                <span class="step-number">5</span>
+                <strong>Response Flow</strong>
+                <div>Database → API Response → Frontend → UI Update</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let logCounter = 0;
+
+        function log(message, type = 'info') {
+            logCounter++;
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry ${type}`;
+            logEntry.innerHTML = `
+                <span class="timestamp">[${timestamp}] #${logCounter}</span>
+                <span class="${type}">${message}</span>
+            `;
+            document.getElementById('debugLogs').appendChild(logEntry);
+            document.getElementById('debugLogs').scrollTop = document.getElementById('debugLogs').scrollHeight;
+        }
+
+        function updateStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('flowStatus');
+            statusDiv.className = type;
+            statusDiv.innerHTML = message;
+        }
+
+        async function testCompleteFlow() {
+            log('🚀 Starting Complete Flow Test', 'info');
+            updateStatus('Testing complete flow...', 'warning');
+            
+            try {
+                // Step 1: Test API Connection
+                log('Step 1: Testing API Connection', 'info');
+                const apiTest = await fetch(`${API_URL}/test`);
+                if (apiTest.ok) {
+                    const apiData = await apiTest.json();
+                    log(`✅ API Connection: ${apiData.message}`, 'success');
+                } else {
+                    throw new Error('API connection failed');
+                }
+
+                // Step 2: Test Database Connection
+                log('Step 2: Testing Database Connection', 'info');
+                const dbTest = await fetch(`${API_URL}/auth`);
+                const dbData = await dbTest.json();
+                log(`✅ Database Connection: ${dbData.userCount} users found`, 'success');
+
+                // Step 3: Test User Creation (Frontend → Backend → Database)
+                log('Step 3: Testing User Creation Flow', 'info');
+                const userData = {
+                    fullName: `Debug User ${Date.now()}`,
+                    email: `debug${Date.now()}@test.com`,
+                    password: 'debugpass123'
+                };
+                
+                log(`📤 Sending user data: ${JSON.stringify(userData)}`, 'info');
+                
+                const createResponse = await fetch(`${API_URL}/auth/signup`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(userData)
+                });
+
+                if (createResponse.ok) {
+                    const createData = await createResponse.json();
+                    log(`✅ User Created: ID ${createData.user.id}`, 'success');
+                    log(`📥 Response: ${JSON.stringify(createData)}`, 'info');
+                } else {
+                    throw new Error('User creation failed');
+                }
+
+                // Step 4: Verify Data Storage
+                log('Step 4: Verifying Data Storage', 'info');
+                const verifyResponse = await fetch(`${API_URL}/auth`);
+                const verifyData = await verifyResponse.json();
+                log(`✅ Verification: ${verifyData.userCount} users in database`, 'success');
+
+                updateStatus('✅ Complete Flow Test PASSED', 'success');
+                log('🎉 Complete Flow Test SUCCESSFUL!', 'success');
+
+            } catch (error) {
+                log(`❌ Flow Test Failed: ${error.message}`, 'error');
+                updateStatus('❌ Complete Flow Test FAILED', 'error');
+            }
+        }
+
+        async function testFrontendToBackend() {
+            log('🔗 Testing Frontend → Backend Communication', 'info');
+            
+            try {
+                const testData = { test: 'frontend-to-backend', timestamp: Date.now() };
+                log(`📤 Sending test data: ${JSON.stringify(testData)}`, 'info');
+                
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(testData)
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    log(`✅ Frontend → Backend: SUCCESS`, 'success');
+                    log(`📥 Response: ${JSON.stringify(data)}`, 'info');
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                log(`❌ Frontend → Backend: FAILED - ${error.message}`, 'error');
+            }
+        }
+
+        async function testBackendToDatabase() {
+            log('💾 Testing Backend → Database Communication', 'info');
+            
+            try {
+                // Test database read
+                const response = await fetch(`${API_URL}/auth/profile`);
+                if (response.ok) {
+                    const data = await response.json();
+                    log(`✅ Backend → Database READ: SUCCESS`, 'success');
+                    log(`📥 Profile Data: ${JSON.stringify(data.user)}`, 'info');
+                    
+                    // Test database write
+                    const updateResponse = await fetch(`${API_URL}/auth/profile`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ test: 'database-write' })
+                    });
+                    
+                    if (updateResponse.ok) {
+                        const updateData = await updateResponse.json();
+                        log(`✅ Backend → Database WRITE: SUCCESS`, 'success');
+                        log(`📥 Update Response: ${JSON.stringify(updateData)}`, 'info');
+                    }
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                log(`❌ Backend → Database: FAILED - ${error.message}`, 'error');
+            }
+        }
+
+        function clearLogs() {
+            document.getElementById('debugLogs').innerHTML = '';
+            logCounter = 0;
+            updateStatus('Logs cleared', 'info');
+        }
+
+        // Auto-start basic test
+        window.onload = function() {
+            log('🔧 Flow Debugger Initialized', 'info');
+            log('💡 Click "Test Complete Flow" to trace the entire data journey', 'info');
+        };
+    </script>
+</body>
+</html>

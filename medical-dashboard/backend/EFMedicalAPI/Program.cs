@@ -14,7 +14,9 @@ builder.Services.Configure<Microsoft.AspNetCore.Http.Features.FormOptions>(optio
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySql("Server=localhost;Database=MedicalDashboard;Uid=root;Pwd=sumedha;", 
-    new MySqlServerVersion(new Version(8, 0, 0))));
+    new MySqlServerVersion(new Version(8, 0, 0)))
+    .LogTo(Console.WriteLine, LogLevel.Information)
+    .EnableSensitiveDataLogging());
 
 builder.Services.AddCors(options =>
 {

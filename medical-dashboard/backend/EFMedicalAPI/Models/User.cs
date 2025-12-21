@@ -8,7 +8,8 @@ namespace EFMedicalAPI.Models
         public string Gender { get; set; } = string.Empty;
         public string PhoneNumber { get; set; } = string.Empty;
         public string PasswordHash { get; set; } = string.Empty;
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public string? ProfilePicture { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
         
         public ICollection<MedicalFile> MedicalFiles { get; set; } = new List<MedicalFile>();
     }

@@ -18,6 +18,7 @@ export class ProfileComponent implements OnInit {
   profileForm: FormGroup;
   loading = false;
   message = '';
+  selectedImage: string | null = null;
 
   constructor(
     private fb: FormBuilder,
@@ -45,15 +46,25 @@ export class ProfileComponent implements OnInit {
   onFileSelected(event: any): void {
     const file = event.target.files[0];
     if (file) {
-      // Handle profile image upload
       console.log('Profile image selected:', file);
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        this.selectedImage = e.target.result;
+        console.log('Image converted to base64:', this.selectedImage?.substring(0, 50) + '...');
+      };
+      reader.readAsDataURL(file);
     }
   }
 
   onSave(): void {
     if (this.profileForm.valid) {
       this.loading = true;
-      this.authService.updateProfile(this.profileForm.value).subscribe({
+      const profileData = {
+        ...this.profileForm.value,
+        profilePicture: this.selectedImage
+      };
+      console.log('Sending profile data:', profileData);
+      this.authService.updateProfile(profileData).subscribe({
         next: (response) => {
           this.message = 'Profile updated successfully!';
           this.profileUpdated.emit(response.user);

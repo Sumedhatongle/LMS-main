@@ -15,6 +15,18 @@ namespace EFMedicalAPI.Data
             modelBuilder.Entity<MedicalFile>()
                 .Property(e => e.FilePath)
                 .HasColumnType("LONGTEXT");
+                
+            modelBuilder.Entity<User>()
+                .HasIndex(u => u.Email)
+                .IsUnique();
+                
+            modelBuilder.Entity<User>()
+                .Property(u => u.CreatedAt)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP(6)");
+                
+            modelBuilder.Entity<User>()
+                .Property(u => u.ProfilePicture)
+                .HasColumnType("LONGTEXT");
         }
     }
 }

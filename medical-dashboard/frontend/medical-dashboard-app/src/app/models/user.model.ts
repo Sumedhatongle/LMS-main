@@ -4,7 +4,7 @@ export interface User {
   email: string;
   gender: 'Male' | 'Female';
   phoneNumber: string;
-  profileImage?: string;
+  profilePicture?: string;
 }
 
 export interface SignUpRequest {
@@ -13,6 +13,7 @@ export interface SignUpRequest {
   gender: 'Male' | 'Female';
   phoneNumber: string;
   password: string;
+  profilePicture?: string;
 }
 
 export interface LoginRequest {

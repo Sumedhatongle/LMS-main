@@ -26,14 +26,42 @@ export class DashboardComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.authService.currentUser$.subscribe(user => {
-      this.currentUser = user;
-      if (!user) {
-        this.router.navigate(['/auth']);
-      }
-    });
-
+    // Get current user from service
+    this.currentUser = this.authService.getCurrentUser();
+    
+    // If no user, redirect to auth
+    if (!this.currentUser) {
+      this.router.navigate(['/auth']);
+      return;
+    }
+    
+    // Fetch fresh user data from API
+    this.refreshUserData();
     this.loadFiles();
+  }
+  
+  refreshUserData(): void {
+    // Fetch latest user data from profile endpoint
+    fetch('http://localhost:5219/api/auth/profile')
+      .then(response => response.json())
+      .then(data => {
+        if (data.user) {
+          // Update current user with fresh data
+          this.currentUser = {
+            id: data.user.id,
+            fullName: data.user.fullName,
+            email: data.user.email,
+            gender: data.user.gender,
+            phoneNumber: data.user.phoneNumber,
+            profilePicture: data.user.profilePicture
+          };
+          // Update in auth service too
+          this.authService.setCurrentUser(this.currentUser);
+        }
+      })
+      .catch(error => {
+        console.error('Error fetching user data:', error);
+      });
   }
 
   loadFiles(): void {

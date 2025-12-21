@@ -1,0 +1,16 @@
+        [HttpDelete(\"clear-users\")]
+        public async Task<IActionResult> ClearUsers()
+        {
+            try
+            {
+                var users = _context.Users.ToList();
+                _context.Users.RemoveRange(users);
+                await _context.SaveChangesAsync();
+                
+                return Ok(new { message = $"Cleared {users.Count} users from database" });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
+        }

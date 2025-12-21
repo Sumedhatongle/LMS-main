@@ -49,35 +49,50 @@ export class AuthComponent {
   }
 
   onSubmit(): void {
+    console.log('[DEBUG] Form submission started');
+    debugger; // Browser will pause here
+    console.log('[DEBUG] Form valid:', this.authForm.valid);
+    console.log('[DEBUG] Form values:', this.authForm.value);
+    
     if (this.authForm.valid) {
       this.loading = true;
       this.error = '';
+      
+      console.log('[DEBUG] Is login mode:', this.isLogin);
 
       if (this.isLogin) {
+        console.log('[DEBUG] Calling login service');
         this.authService.login(this.authForm.value).subscribe({
           next: (response) => {
+            console.log('[DEBUG] Login success response:', response);
             this.authService.setCurrentUser(response.user);
             this.router.navigate(['/dashboard']);
             this.loading = false;
           },
           error: (error) => {
+            console.error('[DEBUG] Login error:', error);
             this.error = error.error?.message || 'Login failed';
             this.loading = false;
           }
         });
       } else {
+        console.log('[DEBUG] Calling signup service');
         this.authService.signUp(this.authForm.value).subscribe({
           next: (response) => {
+            console.log('[DEBUG] Signup success response:', response);
             this.authService.setCurrentUser(response.user);
             this.router.navigate(['/dashboard']);
             this.loading = false;
           },
           error: (error) => {
+            console.error('[DEBUG] Signup error:', error);
             this.error = error.error?.message || 'Sign up failed';
             this.loading = false;
           }
         });
       }
+    } else {
+      console.log('[DEBUG] Form is invalid:', this.authForm.errors);
     }
   }
 }
